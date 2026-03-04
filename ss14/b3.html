@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let productForm = document.getElementById('product-form');
+        let productNameInput = document.getElementById('product-name');
+        let productPriceInput = document.getElementById('product-price');
+        let productList = document.getElementById('product-list');
+
+        productForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            let name = productNameInput.value.trim();
+            let price = productPriceInput.value.trim();
+
+            if (name === "" || price === "") {
+                alert("Nhập đầy đủ tên và giá sản phẩm!");
+                return;
+            }
+            let newProduct = {
+                name: name,
+                price: Number(price)
+            };
+
+            let li = document.createElement('li');
+            li.classList.add('product-item');
+
+            li.innerHTML = `
+        <span><strong>${newProduct.name}</strong> - ${newProduct.price.toLocaleString()} VNĐ</span>
+        <button class="delete-btn">Xóa</button>
+    `;
+            let deleteBtn = li.querySelector('.delete-btn');
+            deleteBtn.addEventListener('click', function () {
+                let isConfirmed = confirm("Bạn có chắc muốn xóa sản phẩm này");
+                if (isConfirmed) {
+                    li.remove(); 
+                }
+            });
+
+            productList.appendChild(li);
+
+            productNameInput.value = "";
+            productPriceInput.value = "";
+            productNameInput.focus();
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="product-container" style="display: flex; gap: 20px; flex-wrap: wrap;">
+    </div>
+
+    <div id="cart">
+        <h3>Giỏ hàng của bạn</h3>
+        <ul id="cart-list">
+            <li id="empty-cart">Giỏ hàng đang trống</li>
+        </ul>
+        <p>Tổng tiền: <span id="total-price">0</span> VNĐ</p>
+    </div>
+    <script>
+        function handleAddToCart(event) {
+            if (event.target.classList.contains('buy-btn')) {
+                let productId = parseInt(event.target.getAttribute('data-id'));
+                let product = products.find(p => p.id === productId);
+
+                let emptyMsg = document.getElementById('empty-cart');
+                if (emptyMsg) emptyMsg.remove();
+
+               
+                let li = document.createElement('li');
+                li.style.marginBottom = "8px";
+                li.innerHTML = `
+            ${product.name} - ${product.price.toLocaleString()} VNĐ 
+            <button class="remove-btn" data-price="${product.price}" style="margin-left:10px; color:red; cursor:pointer;">[Xóa]</button>
+        `;
+                cartList.appendChild(li);
+
+               
+                updateTotal(product.price);
+            }
+        }
+
+        
+        function handleRemoveFromCart(event) {
+        
+            if (event.target.classList.contains('remove-btn')) {
+                let priceToRemove = parseInt(event.target.getAttribute('data-price'));
+
+                
+                updateTotal(-priceToRemove);
+
+    
+                event.target.parentElement.remove();
+
+
+                if (cartList.children.length === 0) {
+                    cartList.innerHTML = '<li id="empty-cart">Giỏ hàng đang trống</li>';
+                }
+            }
+        }
+
+
+        function updateTotal(amount) {
+            total += amount;
+            totalPriceElement.innerText = total.toLocaleString();
+        }
+
+
+        displayProducts();
+        productContainer.addEventListener('click', handleAddToCart);
+        cartList.addEventListener('click', handleRemoveFromCart); 
+    </script>
+</body>
+
+</html>
